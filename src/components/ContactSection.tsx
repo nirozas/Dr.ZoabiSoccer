@@ -26,28 +26,28 @@ export const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 1000));
-    
+
     toast({
       title: "Message Sent!",
       description: "Thank you for reaching out. I'll get back to you soon.",
     });
-    
+
     setFormData({ name: "", email: "", phone: "", trainingType: "", message: "" });
     setIsSubmitting(false);
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-background">
+    <section id="contact" className="py-20 md:py-32 bg-background relative z-20">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
           <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
             Get Started
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Start Training With Dr.GoatZ
+            Start Training With Dr.Zoabi
           </h2>
           <p className="text-muted-foreground text-lg">
             Ready to take your game to the next level? Reach out today.
@@ -189,9 +189,9 @@ export const ContactSection = () => {
               />
             </div>
 
-            <Button 
-              type="submit" 
-              size="lg" 
+            <Button
+              type="submit"
+              size="lg"
               className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
               disabled={isSubmitting}
             >

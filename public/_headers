@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero-vid-optimized.mp4
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/hero-poster.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/soccer-ball-svgrepo-com.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
+  { name: "Coach", href: "#about" },
   { name: "Services", href: "#services" },
   { name: "Gallery", href: "#gallery" },
   { name: "Analysis", href: "#analysis" },
@@ -13,6 +13,30 @@ const navLinks = [
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: 0,
+        rootMargin: "-50% 0px -50% 0px" // Trigger when element hits the exact center of viewport
+      }
+    );
+
+    navLinks.forEach((link) => {
+      const element = document.querySelector(link.href);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -23,15 +47,15 @@ export const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/50 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <a 
-            href="#home" 
+          <a
+            href="#home"
             onClick={(e) => { e.preventDefault(); scrollToSection("#home"); }}
             className="text-xl md:text-2xl font-bold text-primary"
           >
-            Dr.GoatZ
+            Dr.Zoabi
           </a>
 
           {/* Desktop Navigation */}
@@ -41,7 +65,10 @@ export const Header = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                className={`text-sm font-medium transition-colors ${activeSection === link.href.substring(1)
+                  ? "text-[#39ff14]"
+                  : "text-muted-foreground hover:text-primary"
+                  }`}
               >
                 {link.name}
               </a>
@@ -49,11 +76,11 @@ export const Header = () => {
           </nav>
 
           <div className="hidden md:block">
-            <Button 
+            <Button
               onClick={() => scrollToSection("#contact")}
-              className="bg-primary hover:bg-primary/90"
+              className="bg-transparent text-primary hover:bg-primary hover:text-primary-foreground border border-primary transition-all"
             >
-              Book a Session
+              🌟 Become a Star 🌟
             </Button>
           </div>
 
@@ -76,16 +103,19 @@ export const Header = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
-                  className="text-base font-medium text-muted-foreground hover:text-primary transition-colors"
+                  className={`text-base font-medium transition-colors ${activeSection === link.href.substring(1)
+                    ? "text-[#39ff14]"
+                    : "text-muted-foreground hover:text-primary"
+                    }`}
                 >
                   {link.name}
                 </a>
               ))}
-              <Button 
+              <Button
                 onClick={() => scrollToSection("#contact")}
-                className="w-full mt-2 bg-primary hover:bg-primary/90"
+                className="w-full mt-2 bg-transparent text-primary hover:bg-primary hover:text-primary-foreground border border-primary transition-all"
               >
-                Book a Session
+                🌟 Become a Star 🌟
               </Button>
             </div>
           </nav>

@@ -4,32 +4,38 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 const galleryItems = [
   {
-    src: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80",
+    fullSrc: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1400&q=80",
     alt: "Team training session",
     category: "Training",
   },
   {
-    src: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=80",
+    fullSrc: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=80",
     alt: "Match day coaching",
     category: "Match Day",
   },
   {
-    src: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80",
+    fullSrc: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1400&q=80",
     alt: "Player drills",
     category: "Drills",
   },
   {
-    src: "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=800&q=80",
+    fullSrc: "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1400&q=80",
     alt: "Team huddle",
     category: "Team Building",
   },
   {
-    src: "https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?auto=format&fit=crop&w=800&q=80",
+    fullSrc: "https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?auto=format&fit=crop&w=1400&q=80",
     alt: "Individual training",
     category: "Personal Training",
   },
   {
-    src: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=800&q=80",
+    fullSrc: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1400&q=80",
     alt: "Soccer tactics",
     category: "Tactics",
   },
@@ -39,7 +45,7 @@ export const GallerySection = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <section id="gallery" className="py-20 md:py-32 bg-card">
+    <section id="gallery" className="py-20 md:py-32 bg-card relative z-20">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
           <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
@@ -57,13 +63,15 @@ export const GallerySection = () => {
           {galleryItems.map((item, index) => (
             <button
               key={index}
-              onClick={() => setSelectedImage(item.src)}
+              onClick={() => setSelectedImage(item.fullSrc)}
               className="group relative aspect-square rounded-xl overflow-hidden bg-muted animate-fade-in cursor-pointer"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <img
                 src={item.src}
                 alt={item.alt}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">

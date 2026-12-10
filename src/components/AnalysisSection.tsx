@@ -25,7 +25,7 @@ const analysisFeatures = [
 
 export const AnalysisSection = () => {
   return (
-    <section id="analysis" className="py-20 md:py-32 bg-background">
+    <section id="analysis" className="py-20 md:py-32 bg-background relative z-20">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
@@ -44,7 +44,7 @@ export const AnalysisSection = () => {
 
             <div className="grid sm:grid-cols-2 gap-6">
               {analysisFeatures.map((feature, index) => (
-                <div 
+                <div
                   key={index}
                   className="space-y-3 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors"
                 >

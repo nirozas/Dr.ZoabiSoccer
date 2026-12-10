@@ -2,7 +2,7 @@ import { Quote } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "Dr.GoatZ transformed our team's performance. His tactical approach and attention to detail helped us win our division championship.",
+    quote: "Dr.Zoabi transformed our team's performance. His tactical approach and attention to detail helped us win our division championship.",
     name: "Marcus Johnson",
     role: "Team Captain, Elite FC",
   },
@@ -20,7 +20,7 @@ const testimonials = [
 
 export const TestimonialsSection = () => {
   return (
-    <section className="py-20 md:py-32 bg-card">
+    <section className="py-20 md:py-32 bg-card relative z-20">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
           <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
