@@ -1,12 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dr-zoabi",
+  "name": "dr-zoabisoccer",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-07",
   "keep_vars": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*"]
   },
+  // Single R2 bucket: media uploads + live site content + version history.
+  // Bucket "soccer" already exists in the user's Cloudflare account.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "soccer"
+    }
+  ],
+  // Secrets (never committed):  npx wrangler secret put ADMIN_PASSWORD
+  //   optional:                 npx wrangler secret put SESSION_SECRET
+  // Optional plain var for a different login email:  "vars": { "ADMIN_EMAIL": "you@example.com" }
   "observability": {
     "enabled": true
   }

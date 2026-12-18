@@ -1,4 +1,4 @@
-# Dr.GoatZ | Elite Soccer Coaching & Personal Training
+﻿# Dr.GoatZ | Elite Soccer Coaching & Personal Training
 
 ## Project info
 
@@ -18,14 +18,30 @@ To work locally:
    npm run dev
    ```
 
+## Admin CMS (Cloudflare Worker + R2)
+
+Content, version history and all uploaded images/videos live in one **R2 bucket** (`soccer`); the Worker in [worker/index.ts](./worker/index.ts) serves the API (`/api/*`) and media (`/media/*`).
+
+- Visit `/admin` and sign in. Click **Edit ON** to edit text, images, cards and links in place.
+- **Section / Layout**: add sections (text, image+text, card grid, video, CTA banner), reorder, hide or delete them.
+- **Media**: upload, browse, pick and delete files. **Save** (or Ctrl+S) publishes instantly - no rebuild. **Settings** has SEO, version history (restore) and JSON backup.
+
+### One-time Cloudflare setup
+```sh
+npx wrangler secret put ADMIN_PASSWORD      # required
+npx wrangler secret put SESSION_SECRET      # optional (random string)
+npm run deploy
+```
+Login email defaults to the existing admin email; override with the `ADMIN_EMAIL` var in wrangler.jsonc.
+
+### Local development
+Create `.dev.vars` (git-ignored) with `ADMIN_PASSWORD=...`, then `npm run preview:cf` (builds and runs the Worker with a local R2 simulation).
+For Vite hot reload: run `npm run dev:worker` in one terminal (needs a prior `npm run build`) and `npm run dev` in another.
+
 ## Cloudflare Workers Deployment
 
-Configured for **Cloudflare Workers Static Assets** via [wrangler.jsonc](./wrangler.jsonc) and [public/_headers](./public/_headers):
-
 - **Build command:** `npm run build`
-- **Deploy command:** `npx wrangler deploy` (or `npm run deploy`)
-- **Local preview on Workers runtime:** `npm run preview:cf`
-
+- **Deploy command:** `npm run deploy`
 ## Technologies
 
 This project is built with:
@@ -36,3 +52,4 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 - Cloudflare Workers Static Assets (`wrangler`)
+

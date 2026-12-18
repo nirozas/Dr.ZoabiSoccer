@@ -31,8 +31,8 @@
             width: 80px;
             z-index: 99999;
 
-            @media (max-width: 580px) {
-                translate: -50% calc(var(--card-width) * 7 / 5 * 0.5);
+            @media (max-width: 768px) {
+                translate: -50% calc(var(--card-width) * 7 / 5 * 0.48);
             }
 
             span {
@@ -40,8 +40,8 @@
                 rotate: -24deg;
                 translate: 30% 100%;
 
-                @media (max-width: 580px) {
-                    translate: 80% 160%;
+                @media (max-width: 768px) {
+                    translate: 65% 130%;
                 }
             }
 
@@ -53,7 +53,7 @@
                 left: 0%;
                 width: 80%;
 
-                @media (max-width: 580px) {
+                @media (max-width: 768px) {
                     rotate: 190deg;
                     top: unset;
                     bottom: 100%;
@@ -252,14 +252,14 @@
 @layer card-demo {
     .interactive-card-root {
         --border-color: hsl(0 0% 25%);
-        --card-width: 350px;
-        /* Larger default */
+        --card-width: clamp(220px, 34vw, 350px);
         width: 100%;
         height: 100%;
-        min-height: 500px;
+        min-height: clamp(340px, 56dvh, 500px);
 
-        @media (max-width: 640px) {
-            --card-width: 280px;
+        @media (max-width: 1024px) {
+            --card-width: clamp(220px, 52vw, 320px);
+            min-height: clamp(360px, 58dvh, 480px);
         }
     }
 
@@ -475,7 +475,7 @@
             clip-path: inset(0 0 0 0 round var(--border));
 
             &::before {
-                content: 'Dr.Zoabi © 2025';
+                content: var(--card-footer-text, 'Dr.Zoabi © 2025');
                 /* Updated text */
                 position: absolute;
                 bottom: 0;

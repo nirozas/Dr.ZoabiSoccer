@@ -1,0 +1,437 @@
+{
+  "seo": {
+    "title": "Dr.Zoabi | Elite Soccer Coaching & Personal Training",
+    "description": "Professional soccer coaching for competitive teams and personal training. Develop tactical intelligence, discipline, and elite performance with Dr.Zoabi."
+  },
+  "header": {
+    "brandName": "Dr.Zoabi",
+    "navLinks": [
+      {
+        "id": "nav-1",
+        "name": "Home",
+        "href": "#home"
+      },
+      {
+        "id": "nav-2",
+        "name": "Coach",
+        "href": "#about"
+      },
+      {
+        "id": "nav-3",
+        "name": "Services",
+        "href": "#services"
+      },
+      {
+        "id": "nav-5",
+        "name": "Analysis",
+        "href": "#analysis"
+      },
+      {
+        "id": "nav-4",
+        "name": "Gallery",
+        "href": "#gallery"
+      },
+      {
+        "id": "nav-6",
+        "name": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "ctaLabel": "🌟 Become a Star 🌟",
+    "ctaHref": "#contact"
+  },
+  "hero": {
+    "desktopLeftText": "Train Like a Pro",
+    "desktopRightText": "Play Like a Star",
+    "mobileTopText": "Train Like a Pro",
+    "mobileBottomText": "Play Like a Star",
+    "particleColor": {
+      "r": 57,
+      "g": 255,
+      "b": 20
+    },
+    "subheadingLine1": "Train smarter, Think stronger, Build skill, gain confidence.",
+    "subheadingLine2": "Play with an edge that turns effort into dominance.",
+    "primaryCtaLabel": "✨ See How Stars Are Made ✨",
+    "primaryCtaHref": "#about",
+    "secondaryCtaLabel": "🌟 Become a Star 🌟",
+    "secondaryCtaHref": "#contact",
+    "scrollIndicatorText": "Scroll to Explore",
+    "posterUrl": "/hero-poster.webp",
+    "videoUrl": "/hero-vid-optimized.mp4"
+  },
+  "about": {
+    "eyebrow": "About The Coach",
+    "title": "Dr.Zoabi",
+    "paragraphs": [
+      "With over 15 years of experience in competitive soccer coaching, I've dedicated my career to developing players who excel both on and off the field. My approach combines tactical intelligence with disciplined training methodologies.",
+      "I believe in building players from the ground up—focusing on fundamentals, mental toughness, and game intelligence. Every session is designed to push boundaries while maintaining technical precision.",
+      "Whether you're part of a competitive team or seeking personal development, my goal is to unlock your full potential through structured, results-driven coaching."
+    ],
+    "achievements": [
+      {
+        "id": "ach-1",
+        "icon": "Users",
+        "label": "500+ Players Trained"
+      },
+      {
+        "id": "ach-2",
+        "icon": "Award",
+        "label": "15+ Years Experience"
+      },
+      {
+        "id": "ach-3",
+        "icon": "Target",
+        "label": "Elite Tactical Training"
+      },
+      {
+        "id": "ach-4",
+        "icon": "TrendingUp",
+        "label": "Proven Results"
+      }
+    ]
+  },
+  "coachCard": {
+    "frontName": "Dr.Zoabi",
+    "frontRole": "Professional Coach",
+    "footerText": "Dr.Zoabi © 2025",
+    "hintText": ":hover, tap, drag",
+    "frontImage": "asset:zoabi-portrait",
+    "cutoutImage": "asset:zoabi-portrait-nobg"
+  },
+  "players": {
+    "scrollSpeed": 1,
+    "items": [
+      {
+        "id": "player-2",
+        "name": "Player Name",
+        "image": "asset:player-2",
+        "alt": "Gallery image 2"
+      },
+      {
+        "id": "player-1",
+        "name": "Player Name",
+        "image": "asset:player-1",
+        "alt": "Gallery image 1"
+      },
+      {
+        "id": "player-3",
+        "name": "Player Name",
+        "image": "asset:player-3",
+        "alt": "Gallery image 3"
+      },
+      {
+        "id": "player-4",
+        "name": "Player Name",
+        "image": "asset:player-4",
+        "alt": "Gallery image 4"
+      },
+      {
+        "id": "player-5",
+        "name": "Player Name",
+        "image": "asset:player-5",
+        "alt": "Gallery image 5"
+      },
+      {
+        "id": "player-6",
+        "name": "Player Name",
+        "image": "asset:player-6",
+        "alt": "Gallery image 6"
+      },
+      {
+        "id": "player-7",
+        "name": "Player Name",
+        "image": "asset:player-7",
+        "alt": "Gallery image 7"
+      },
+      {
+        "id": "player-8",
+        "name": "Player Name",
+        "image": "asset:player-8",
+        "alt": "Gallery image 8"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "How Stars Are Made",
+    "title": "Training Services",
+    "items": [
+      {
+        "id": "srv-1",
+        "icon": "Users",
+        "title": "Competitive Team Coaching",
+        "description": "Comprehensive team training programs designed for competitive leagues and tournaments—structured weekly plans with role-specific drills and game-model sessions that sharpen tactics, chemistry, and fitness to build consistency and results.",
+        "benefits": [
+          "Tactical formations",
+          "Team chemistry",
+          "Match preparation"
+        ],
+        "included": false,
+        "includedLabel": "Included in Personal & Team Plans",
+        "ctaLabel": "Get Started"
+      },
+      {
+        "id": "srv-2",
+        "icon": "User",
+        "title": "Personal / Private Training",
+        "description": "One-on-one sessions tailored to your specific needs and skill-development goals. built around your strengths, your gaps, and your timeline for results, with a personalized plan, focused coaching, and consistent improvements you can feel in games.",
+        "benefits": [
+          "Technique refinement",
+          "Custom drills",
+          "Position-specific training"
+        ],
+        "included": false,
+        "includedLabel": "Included in Personal & Team Plans",
+        "ctaLabel": "Get Started"
+      },
+      {
+        "id": "srv-3",
+        "icon": "BarChart3",
+        "title": "Tactical & Game Analysis",
+        "description": "In-depth video analysis, tactical breakdowns, and role-specific feedback to boost your game IQ, awareness, and consistency in real match situations.",
+        "benefits": [
+          "Opponent analysis",
+          "Video review",
+          "Strategic planning"
+        ],
+        "included": true,
+        "includedLabel": "Included in Personal & Team Plans",
+        "ctaLabel": "Get Started"
+      },
+      {
+        "id": "srv-4",
+        "icon": "Zap",
+        "title": "Performance Development",
+        "description": "Complete development programs that build fitness, mental strength, and technical sharpness. so you play faster, last longer, and stay composed under pressure.",
+        "benefits": [
+          "Fitness training",
+          "Mental coaching",
+          "Skill progression"
+        ],
+        "included": true,
+        "includedLabel": "Included in Personal & Team Plans",
+        "ctaLabel": "Get Started"
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "In Action",
+    "title": "Training Gallery",
+    "description": "See the dedication, discipline, and intensity that goes into every session.",
+    "items": [
+      {
+        "id": "gal-1",
+        "src": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80",
+        "fullSrc": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Team training session",
+        "category": "Training"
+      },
+      {
+        "id": "gal-2",
+        "src": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=80",
+        "fullSrc": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Match day coaching",
+        "category": "Match Day"
+      },
+      {
+        "id": "gal-3",
+        "src": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80",
+        "fullSrc": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Player drills",
+        "category": "Drills"
+      },
+      {
+        "id": "gal-4",
+        "src": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=800&q=80",
+        "fullSrc": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Team huddle",
+        "category": "Team Building"
+      },
+      {
+        "id": "gal-5",
+        "src": "https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?auto=format&fit=crop&w=800&q=80",
+        "fullSrc": "https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Individual training",
+        "category": "Personal Training"
+      },
+      {
+        "id": "gal-6",
+        "src": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=800&q=80",
+        "fullSrc": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Soccer tactics",
+        "category": "Tactics"
+      }
+    ]
+  },
+  "analysis": {
+    "eyebrow": "Game Intelligence",
+    "title": "Analysis Board",
+    "description": "Elevate your game with professional-grade tactical analysis and performance tracking.",
+    "features": [
+      {
+        "id": "ana-1",
+        "icon": "LineChart",
+        "title": "Match Breakdown",
+        "description": "Comprehensive video analysis of every match to identify strengths and areas for improvement.",
+        "cards": [
+          {
+            "id": "card-mb-1",
+            "type": "video",
+            "title": "High-Press Transition Sequence",
+            "mediaUrl": "/hero-vid-optimized.mp4",
+            "tag": "Pressing",
+            "notes": "Watch how the weak-side winger tucks inside to cut off the central pivot before forcing the turnover wide."
+          },
+          {
+            "id": "card-mb-2",
+            "type": "statement",
+            "title": "Key Match Principle",
+            "statement": "Control the half-spaces before accelerating into the final third—tempo beats speed when spacing is compact.",
+            "tag": "Game Model",
+            "notes": "Focus on scanning twice before receiving between lines so the first touch opens forward passing lanes."
+          }
+        ]
+      },
+      {
+        "id": "ana-2",
+        "icon": "Target",
+        "title": "Tactical Diagrams",
+        "description": "Visual representations of formations, movements, and set-piece strategies.",
+        "cards": [
+          {
+            "id": "card-td-1",
+            "type": "image",
+            "title": "3-2 Build-Up Shape vs High 4-4-2",
+            "mediaUrl": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+            "tag": "Build-Up",
+            "notes": "Inverting one fullback creates a 3-2 rest-defense box and pins the opposition front two, freeing the #8 in the pocket."
+          },
+          {
+            "id": "card-td-2",
+            "type": "statement",
+            "title": "Rest Defense Rule",
+            "statement": "Never commit both fullbacks without a #6 screening the central transition corridor.",
+            "tag": "Transition",
+            "notes": "Maintains immediate counter-pressing access within 3 seconds of losing possession."
+          }
+        ]
+      },
+      {
+        "id": "ana-3",
+        "icon": "Brain",
+        "title": "Player Positioning",
+        "description": "Heat maps and positioning analysis to optimize spatial awareness and decision-making.",
+        "cards": [
+          {
+            "id": "card-pp-1",
+            "type": "statement",
+            "title": "Body Orientation & Scanning",
+            "statement": "Open hips toward the pitch before the ball arrives to eliminate an extra touch under pressure.",
+            "tag": "Spatial IQ",
+            "notes": "Players who scan 1–2 times per pass travel increase forward pass completion significantly."
+          }
+        ]
+      },
+      {
+        "id": "ana-4",
+        "icon": "Activity",
+        "title": "Performance Insights",
+        "description": "Data-driven metrics tracking progress, fitness levels, and skill development over time.",
+        "cards": [
+          {
+            "id": "card-pi-1",
+            "type": "image",
+            "title": "High-Intensity Sprint & Recovery Block",
+            "mediaUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+            "tag": "Conditioning",
+            "notes": "Tracking repeat sprint ability across 70+ minutes ensures late-game decision quality matches the opening 15 minutes."
+          }
+        ]
+      }
+    ],
+    "statLabel": "Possession",
+    "statValue": "64%"
+  },
+  "testimonials": {
+    "eyebrow": "Success Stories",
+    "title": "What Players Say",
+    "description": "Real results from dedicated players and teams.",
+    "items": [
+      {
+        "id": "test-1",
+        "quote": "Dr.Zoabi transformed our team's performance. His tactical approach and attention to detail helped us win our division championship.",
+        "name": "Marcus Johnson",
+        "role": "Team Captain, Elite FC"
+      },
+      {
+        "id": "test-2",
+        "quote": "The personal training sessions improved my son's confidence and skills dramatically. He went from bench player to starter in one season.",
+        "name": "Sarah Mitchell",
+        "role": "Parent"
+      },
+      {
+        "id": "test-3",
+        "quote": "The game analysis sessions opened my eyes to aspects of soccer I never considered. My decision-making on the field has improved tremendously.",
+        "name": "David Chen",
+        "role": "Club Player"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get Started",
+    "title": "Start Training With Dr.Zoabi",
+    "description": "Ready to take your game to the next level? Reach out today.",
+    "email": "coach@drgoatz.com",
+    "phone": "+1 (555) 123-4567",
+    "location": "Available for training sessions in Palo Alto, CA Area",
+    "socialHeading": "Follow Along",
+    "socialLinks": [
+      {
+        "id": "soc-1",
+        "icon": "Instagram",
+        "href": "#",
+        "label": "Instagram"
+      },
+      {
+        "id": "soc-2",
+        "icon": "Twitter",
+        "href": "#",
+        "label": "Twitter"
+      },
+      {
+        "id": "soc-3",
+        "icon": "Youtube",
+        "href": "#",
+        "label": "YouTube"
+      }
+    ],
+    "trainingTypes": [
+      {
+        "id": "tt-1",
+        "value": "team",
+        "label": "Team Coaching"
+      },
+      {
+        "id": "tt-2",
+        "value": "personal",
+        "label": "Personal Training"
+      },
+      {
+        "id": "tt-3",
+        "value": "analysis",
+        "label": "Game Analysis"
+      },
+      {
+        "id": "tt-4",
+        "value": "other",
+        "label": "Other"
+      }
+    ],
+    "submitButtonLabel": "Send Message"
+  },
+  "footer": {
+    "brandName": "Dr.Zoabi",
+    "copyrightText": "Dr.Zoabi Soccer Coaching. All rights reserved.",
+    "tagline": "Elite Soccer Development"
+  }
+}

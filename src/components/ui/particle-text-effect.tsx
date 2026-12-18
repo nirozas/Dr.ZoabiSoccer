@@ -65,7 +65,7 @@ class Particle {
         this.acc.y = 0
     }
 
-    draw(ctx: CanvasRenderingContext2D, drawAsPoints: boolean) {
+    draw(ctx: CanvasRenderingContext2D, drawAsPoints: boolean, dotSize: number) {
         if (this.colorWeight < 1.0) {
             this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate, 1.0)
         }
@@ -78,7 +78,7 @@ class Particle {
 
         if (drawAsPoints) {
             ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`
-            ctx.fillRect(this.pos.x, this.pos.y, 2, 2)
+            ctx.fillRect(this.pos.x, this.pos.y, dotSize, dotSize)
         } else {
             ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`
             ctx.beginPath()
@@ -129,8 +129,8 @@ class Particle {
 
 interface TextElement {
     text: string
-    x: number // Position X (can be percentage or pixels)
-    y: number // Position Y
+    x: number
+    y: number
     fontSize: number
     align?: "left" | "center" | "right"
 }
@@ -152,183 +152,175 @@ export function ParticleTextEffect({
     const particlesRef = useRef<Particle[]>([])
     const mouseRef = useRef({ x: 0, y: 0, isPressed: false, isRightClick: false })
 
-    const pixelSteps = 6
-    const drawAsPoints = true
-
-    const generateRandomPos = (x: number, y: number, mag: number): Vector2D => {
-        const canvas = canvasRef.current
-        if (!canvas) return { x, y }
-
-        const randomX = Math.random() * canvas.width
-        const randomY = Math.random() * canvas.height
-
-        const direction = {
-            x: randomX - x,
-            y: randomY - y,
-        }
-
-        const magnitude = Math.sqrt(direction.x * direction.x + direction.y * direction.y)
-        if (magnitude > 0) {
-            direction.x = (direction.x / magnitude) * mag
-            direction.y = (direction.y / magnitude) * mag
-        }
-
-        return {
-            x: x + direction.x,
-            y: y + direction.y,
-        }
-    }
-
-    const renderTexts = (canvas: HTMLCanvasElement, targetColor: { r: number; g: number; b: number }) => {
-        // Create off-screen canvas for text rendering
-        const offscreenCanvas = document.createElement("canvas")
-        offscreenCanvas.width = canvas.width
-        offscreenCanvas.height = canvas.height
-        const offscreenCtx = offscreenCanvas.getContext("2d")!
-
-        // Draw all text elements
-        textElements.forEach((element) => {
-            const x = element.x <= 1 ? element.x * canvas.width : element.x
-            const y = element.y <= 1 ? element.y * canvas.height : element.y
-
-            offscreenCtx.fillStyle = "white"
-            offscreenCtx.font = `bold ${element.fontSize}px Arial`
-            offscreenCtx.textAlign = element.align || "left"
-            offscreenCtx.textBaseline = "top"
-            offscreenCtx.fillText(element.text, x, y)
-        })
-
-        const imageData = offscreenCtx.getImageData(0, 0, canvas.width, canvas.height)
-        const pixels = imageData.data
-
-        const particles = particlesRef.current
-        let particleIndex = 0
-
-        // Collect coordinates
-        const coordsIndexes: number[] = []
-        for (let i = 0; i < pixels.length; i += pixelSteps * 4) {
-            coordsIndexes.push(i)
-        }
-
-        // Shuffle coordinates for fluid motion
-        for (let i = coordsIndexes.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1))
-                ;[coordsIndexes[i], coordsIndexes[j]] = [coordsIndexes[j], coordsIndexes[i]]
-        }
-
-        for (const coordIndex of coordsIndexes) {
-            const pixelIndex = coordIndex
-            const alpha = pixels[pixelIndex + 3]
-
-            if (alpha > 0) {
-                const x = (pixelIndex / 4) % canvas.width
-                const y = Math.floor(pixelIndex / 4 / canvas.width)
-
-                let particle: Particle
-
-                if (particleIndex < particles.length) {
-                    particle = particles[particleIndex]
-                    particle.isKilled = false
-                    particleIndex++
-                } else {
-                    particle = new Particle()
-
-                    const randomPos = generateRandomPos(canvas.width / 2, canvas.height / 2, (canvas.width + canvas.height) / 2)
-                    particle.pos.x = randomPos.x
-                    particle.pos.y = randomPos.y
-
-                    particle.maxSpeed = Math.random() * 6 + 4
-                    particle.maxForce = particle.maxSpeed * 0.05
-                    particle.particleSize = Math.random() * 6 + 6
-                    particle.colorBlendRate = Math.random() * 0.0275 + 0.0025
-
-                    particles.push(particle)
-                }
-
-                particle.startColor = {
-                    r: particle.startColor.r + (particle.targetColor.r - particle.startColor.r) * particle.colorWeight,
-                    g: particle.startColor.g + (particle.targetColor.g - particle.startColor.g) * particle.colorWeight,
-                    b: particle.startColor.b + (particle.targetColor.b - particle.startColor.b) * particle.colorWeight,
-                }
-                particle.targetColor = targetColor
-                particle.colorWeight = 0
-
-                particle.target.x = x
-                particle.target.y = y
-            }
-        }
-
-        // Kill remaining particles
-        for (let i = particleIndex; i < particles.length; i++) {
-            particles[i].kill(canvas.width, canvas.height)
-        }
-    }
-
-    const animate = () => {
-        const canvas = canvasRef.current
-        if (!canvas) return
-
-        const ctx = canvas.getContext("2d")!
-        const particles = particlesRef.current
-
-        // Clear canvas with transparency
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-        // Update and draw particles
-        for (let i = particles.length - 1; i >= 0; i--) {
-            const particle = particles[i]
-            particle.move()
-            particle.draw(ctx, drawAsPoints)
-
-            if (particle.isKilled) {
-                if (
-                    particle.pos.x < 0 ||
-                    particle.pos.x > canvas.width ||
-                    particle.pos.y < 0 ||
-                    particle.pos.y > canvas.height
-                ) {
-                    particles.splice(i, 1)
-                }
-            }
-        }
-
-        // Handle mouse interaction
-        if (mouseRef.current.isPressed && mouseRef.current.isRightClick) {
-            particles.forEach((particle) => {
-                const distance = Math.sqrt(
-                    Math.pow(particle.pos.x - mouseRef.current.x, 2) + Math.pow(particle.pos.y - mouseRef.current.y, 2),
-                )
-                if (distance < 50) {
-                    particle.kill(canvas.width, canvas.height)
-                }
-            })
-        }
-
-        animationRef.current = requestAnimationFrame(animate)
-    }
-
-    const handleResize = () => {
+    useEffect(() => {
         const canvas = canvasRef.current
         const container = containerRef.current
         if (!canvas || !container) return
 
-        canvas.width = container.offsetWidth
-        canvas.height = container.offsetHeight
+        const drawAsPoints = true
 
-        renderTexts(canvas, color)
-    }
+        const generateRandomPos = (x: number, y: number, mag: number): Vector2D => {
+            const randomX = Math.random() * canvas.width
+            const randomY = Math.random() * canvas.height
 
-    useEffect(() => {
-        const canvas = canvasRef.current
-        if (!canvas) return
+            const direction = {
+                x: randomX - x,
+                y: randomY - y,
+            }
+
+            const magnitude = Math.sqrt(direction.x * direction.x + direction.y * direction.y)
+            if (magnitude > 0) {
+                direction.x = (direction.x / magnitude) * mag
+                direction.y = (direction.y / magnitude) * mag
+            }
+
+            return {
+                x: x + direction.x,
+                y: y + direction.y,
+            }
+        }
+
+        const renderTexts = (targetCanvas: HTMLCanvasElement, targetColor: { r: number; g: number; b: number }) => {
+            if (targetCanvas.width <= 0 || targetCanvas.height <= 0) return
+
+            const pixelSteps = targetCanvas.width < 650 ? 3 : targetCanvas.width < 1100 ? 4 : 6
+
+            const offscreenCanvas = document.createElement("canvas")
+            offscreenCanvas.width = targetCanvas.width
+            offscreenCanvas.height = targetCanvas.height
+            const offscreenCtx = offscreenCanvas.getContext("2d")
+            if (!offscreenCtx) return
+
+            textElements.forEach((element) => {
+                const x = element.x <= 1 ? element.x * targetCanvas.width : element.x
+                const y = element.y <= 1 ? element.y * targetCanvas.height : element.y
+
+                offscreenCtx.fillStyle = "white"
+                offscreenCtx.font = `bold ${element.fontSize}px Arial`
+                offscreenCtx.textAlign = element.align || "left"
+                offscreenCtx.textBaseline = "top"
+                offscreenCtx.fillText(element.text, x, y)
+            })
+
+            const imageData = offscreenCtx.getImageData(0, 0, targetCanvas.width, targetCanvas.height)
+            const pixels = imageData.data
+
+            const particles = particlesRef.current
+            let particleIndex = 0
+
+            const coordsIndexes: number[] = []
+            for (let i = 0; i < pixels.length; i += pixelSteps * 4) {
+                coordsIndexes.push(i)
+            }
+
+            for (let i = coordsIndexes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1))
+                ;[coordsIndexes[i], coordsIndexes[j]] = [coordsIndexes[j], coordsIndexes[i]]
+            }
+
+            for (const coordIndex of coordsIndexes) {
+                const alpha = pixels[coordIndex + 3]
+
+                if (alpha > 0) {
+                    const x = (coordIndex / 4) % targetCanvas.width
+                    const y = Math.floor(coordIndex / 4 / targetCanvas.width)
+
+                    let particle: Particle
+
+                    if (particleIndex < particles.length) {
+                        particle = particles[particleIndex]
+                        particle.isKilled = false
+                        particleIndex++
+                    } else {
+                        particle = new Particle()
+
+                        const randomPos = generateRandomPos(
+                            targetCanvas.width / 2,
+                            targetCanvas.height / 2,
+                            (targetCanvas.width + targetCanvas.height) / 2,
+                        )
+                        particle.pos.x = randomPos.x
+                        particle.pos.y = randomPos.y
+
+                        particle.maxSpeed = Math.random() * 6 + 4
+                        particle.maxForce = particle.maxSpeed * 0.05
+                        particle.particleSize = Math.random() * 6 + 6
+                        particle.colorBlendRate = Math.random() * 0.0275 + 0.0025
+
+                        particles.push(particle)
+                    }
+
+                    particle.startColor = {
+                        r: particle.startColor.r + (particle.targetColor.r - particle.startColor.r) * particle.colorWeight,
+                        g: particle.startColor.g + (particle.targetColor.g - particle.startColor.g) * particle.colorWeight,
+                        b: particle.startColor.b + (particle.targetColor.b - particle.startColor.b) * particle.colorWeight,
+                    }
+                    particle.targetColor = targetColor
+                    particle.colorWeight = 0
+
+                    particle.target.x = x
+                    particle.target.y = y
+                }
+            }
+
+            for (let i = particleIndex; i < particles.length; i++) {
+                particles[i].kill(targetCanvas.width, targetCanvas.height)
+            }
+        }
+
+        const handleResize = () => {
+            canvas.width = container.offsetWidth
+            canvas.height = container.offsetHeight
+            renderTexts(canvas, color)
+        }
+
+        const animate = () => {
+            const ctx = canvas.getContext("2d")
+            if (!ctx) return
+
+            const particles = particlesRef.current
+            const dotSize = canvas.width < 650 ? 1.75 : 2
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const particle = particles[i]
+                particle.move()
+                particle.draw(ctx, drawAsPoints, dotSize)
+
+                if (particle.isKilled) {
+                    if (
+                        particle.pos.x < 0 ||
+                        particle.pos.x > canvas.width ||
+                        particle.pos.y < 0 ||
+                        particle.pos.y > canvas.height
+                    ) {
+                        particles.splice(i, 1)
+                    }
+                }
+            }
+
+            if (mouseRef.current.isPressed && mouseRef.current.isRightClick) {
+                particles.forEach((particle) => {
+                    const distance = Math.sqrt(
+                        Math.pow(particle.pos.x - mouseRef.current.x, 2) + Math.pow(particle.pos.y - mouseRef.current.y, 2),
+                    )
+                    if (distance < 50) {
+                        particle.kill(canvas.width, canvas.height)
+                    }
+                })
+            }
+
+            animationRef.current = requestAnimationFrame(animate)
+        }
 
         handleResize()
+        const resizeObserver = new ResizeObserver(handleResize)
+        resizeObserver.observe(container)
         window.addEventListener("resize", handleResize)
 
-        // Start animation
         animate()
 
-        // Mouse event handlers
         const handleMouseDown = (e: MouseEvent) => {
             mouseRef.current.isPressed = true
             mouseRef.current.isRightClick = e.button === 2
@@ -361,6 +353,7 @@ export function ParticleTextEffect({
             if (animationRef.current) {
                 cancelAnimationFrame(animationRef.current)
             }
+            resizeObserver.disconnect()
             window.removeEventListener("resize", handleResize)
             canvas.removeEventListener("mousedown", handleMouseDown)
             canvas.removeEventListener("mouseup", handleMouseUp)

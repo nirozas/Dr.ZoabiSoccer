@@ -141,3 +141,43 @@ All colors MUST be HSL.
     overflow-x: hidden;
   }
 }
+
+html.non-admin-protected,
+html.non-admin-protected * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html.non-admin-protected input,
+html.non-admin-protected textarea,
+html.non-admin-protected select,
+html.non-admin-protected [contenteditable="true"],
+html.non-admin-protected [contenteditable=""] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+html.non-admin-protected input[readonly],
+html.non-admin-protected textarea[readonly] {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+html.non-admin-protected img,
+html.non-admin-protected video,
+html.non-admin-protected svg,
+html.non-admin-protected canvas,
+html.non-admin-protected a {
+  -webkit-user-drag: none;
+}
+
+@media print {
+  html.non-admin-protected body {
+    display: none !important;
+  }
+}
